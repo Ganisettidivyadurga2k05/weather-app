@@ -1,0 +1,131 @@
+<html>
+<head>
+    <title>Weather App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eee;
+        }
+
+        .card {
+            width: 400px;
+            height: auto;
+            background: url("one.jpg");
+            background-size: cover;
+            padding: 20%;
+            box-shadow: 0 0 20px gray;
+            margin: 50px auto;
+            border-radius: 15px;
+        }
+
+        h2 {
+            text-transform: capitalize;
+            color:red;
+        }
+
+        #search {
+            width: 80%;
+            font-size: 20px;
+            padding: 10px;
+            border-radius: 10px 0 0 10px;
+            border: none;
+            outline: none;
+        }
+
+        .fa-search {
+            background: blue;
+            color: white;
+            padding: 12px;
+            font-size: 18px;
+            border-radius: 0 10px 10px 0;
+            cursor: pointer;
+        }
+
+        .temparature {
+            font-size: 50px;
+            color: royalblue;
+            margin: 20px 0;
+        }
+
+        .boom {
+            display: flex;
+            justify-content: space-between;
+            gap:30px;
+        }
+
+        .box {
+            width: 45%;
+            height: 120px;
+            border-radius: 15px;
+            background: linear-gradient(pink, white, green);
+            padding: 10px
+            font-size: 18px;
+            color: indigo;
+            text-align: center;
+        
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2><i>weather report</i></h2>
+
+    <input type="search" id="search" placeholder="Enter city name">
+    <i class="fa fa-search"></i>
+
+    <br><br>
+    
+
+    <div class="temparature">--°C</div>
+
+    <div class="boom">
+        <div class="box humidity">Humidity: --%</div><br>
+        <div class="box windspeed">Wind: -- km/hr</div>
+    </div>
+</div>
+
+<script>
+    const searchInput = document.querySelector("#search");
+    const searchIcon = document.querySelector(".fa-search");
+    const temperature = document.querySelector(".temparature");
+    const humidity = document.querySelector(".humidity");
+    const windspeed = document.querySelector(".windspeed");
+
+    const apiKey = "50b5ef7018139d12924741d0b29a786d";
+    const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+
+    searchIcon.addEventListener("click", () => {
+        if (searchInput.value !== "") {
+            weatherReport(searchInput.value);
+        }
+    });
+
+    function weatherReport(city) {
+        fetch(apiUrl + city + "&appid=" + apiKey)
+            .then(response => response.json())
+            .then(data => {
+                temperature.innerHTML = Math.round(data.main.temp) + "°C";
+                humidity.innerHTML = "Humidity: " + data.main.humidity + "%";
+                windspeed.innerHTML = "Wind: " + data.wind.speed + " km/hr";
+
+                const weather = data.weather[0].description;
+
+                if (weather=>29) {
+                    image.src = "one.jpg";
+                } else if (weather>=21-28)) {
+                    image.src = "rain.webp";
+                } else {
+                    image.src = "snow.png";
+                }
+            })
+            .catch(() => {
+                alert("City not found!");
+            });
+    }
+</script>
